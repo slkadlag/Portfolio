@@ -1,0 +1,234 @@
+.hero {
+  position: relative;
+  min-height: calc(100svh - 4.2rem);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding-block: 4rem 5rem;
+}
+
+.inner {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  background: var(--bg-elev);
+  border: 1px solid var(--surface-border);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-sm);
+}
+
+.badge svg {
+  width: 1rem;
+  height: 1rem;
+  color: var(--accent);
+}
+
+.name {
+  font-size: clamp(2.6rem, 9vw, 5.2rem);
+  margin-top: 1.4rem;
+  line-height: 1.03;
+}
+
+.role {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.1rem, 3.2vw, 1.6rem);
+  margin-top: 0.9rem;
+  color: var(--text);
+}
+
+.tagline {
+  margin-top: 0.8rem;
+  max-width: 42ch;
+  color: var(--text-muted);
+  font-size: clamp(1rem, 2.4vw, 1.18rem);
+}
+
+.meta {
+  margin-top: 1.4rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.7rem;
+  color: var(--text-faint);
+  font-size: 0.92rem;
+}
+
+.meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.meta svg {
+  width: 1rem;
+  height: 1rem;
+  color: var(--accent);
+}
+
+.dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.cta {
+  margin-top: 2rem;
+  display: flex;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.socials {
+  margin-top: 1.8rem;
+  display: flex;
+  gap: 0.6rem;
+}
+
+.socials a {
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 999px;
+  background: var(--bg-elev);
+  border: 1px solid var(--surface-border);
+  color: var(--text-muted);
+  transition: transform 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.socials a:hover {
+  transform: translateY(-3px);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.socials svg {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+.scrollCue {
+  position: absolute;
+  bottom: 1.6rem;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 2;
+  color: var(--text-faint);
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--surface-border);
+  animation: bob 2s var(--ease) infinite;
+}
+
+.scrollCue svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+/* Animated gradient blobs */
+.blobs {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  filter: blur(64px);
+  opacity: var(--blob-opacity);
+}
+
+.blobs span {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.blob1 {
+  width: 42vw;
+  height: 42vw;
+  max-width: 520px;
+  max-height: 520px;
+  top: -8%;
+  left: -6%;
+  background: radial-gradient(circle at 30% 30%, var(--violet), transparent 70%);
+  animation: drift1 16s ease-in-out infinite;
+}
+
+.blob2 {
+  width: 40vw;
+  height: 40vw;
+  max-width: 480px;
+  max-height: 480px;
+  top: 6%;
+  right: -10%;
+  background: radial-gradient(circle at 70% 30%, var(--fuchsia), transparent 70%);
+  animation: drift2 19s ease-in-out infinite;
+}
+
+.blob3 {
+  width: 36vw;
+  height: 36vw;
+  max-width: 440px;
+  max-height: 440px;
+  bottom: -14%;
+  left: 32%;
+  background: radial-gradient(circle at 50% 50%, var(--cyan), transparent 70%);
+  animation: drift3 22s ease-in-out infinite;
+}
+
+@keyframes drift1 {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(40px, 30px);
+  }
+}
+
+@keyframes drift2 {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-50px, 40px);
+  }
+}
+
+@keyframes drift3 {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(20px, -40px);
+  }
+}

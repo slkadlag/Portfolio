@@ -1,0 +1,22 @@
+.toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--surface-border);
+  background: var(--bg-elev);
+  color: var(--text);
+  transition: transform 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.toggle:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.toggle svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
